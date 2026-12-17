@@ -1,0 +1,22 @@
+# Maintainer: WangWindow <1598593280@qq.com>
+
+pkgname=facman
+pkgver=1.0.0
+pkgrel=1
+pkgdesc='Virtual package providers for pacman dependency resolution'
+arch=('any')
+url='https://github.com/WangWindow/mars'
+license=('MIT')
+provides=(
+    'dotnet-sdk'
+    'librime-data'
+    'libxss'
+    'lsof'
+    'netcat'
+    'nodejs=26.5.0'
+    'npm'
+)
+
+package() {
+    :
+}
