@@ -1,0 +1,40 @@
+# Maintainer: WangWindow <1598593280@qq.com>
+
+pkgname=passenger-ide
+pkgver=0.5.7
+pkgrel=1
+pkgdesc='Open-source IDE for C# and .NET (official prebuilt binary)'
+arch=('x86_64')
+url='https://passenger-ide.net'
+license=('MIT')
+depends=('fontconfig' 'git' 'icu' 'libice' 'libsm' 'libx11' 'openssl' 'ttf-font')
+optdepends=(
+  'dotnet-sdk: build and run .NET projects'
+  'nodejs: JavaScript, TypeScript, HTML, CSS, JSON, Dockerfile and YAML support'
+  'webkit2gtk-4.1: HTML preview'
+)
+options=('!strip' '!debug')
+source=("https://github.com/Zaneris/passenger/releases/download/v${pkgver}/Passenger-linux-x64.tar.gz")
+sha256sums=('8ef94f3d16d13cc84addad39505ce9104cb393a518d9d5925ba86e9a69441f9d')
+
+package() {
+  local shipped="$srcdir/passenger" app=io.github.zaneris.passenger
+
+  install -d "$pkgdir/opt/passenger-ide" "$pkgdir/usr/bin"
+  cp -a "$shipped/app" "$pkgdir/opt/passenger-ide/"
+  install -m755 "$shipped/passenger" "$pkgdir/opt/passenger-ide/passenger"
+
+  # Tell Passenger that pacman owns this copy, so it never overwrites package files.
+  printf 'pacman\n' > "$pkgdir/opt/passenger-ide/app/package-manager"
+  chmod 644 "$pkgdir/opt/passenger-ide/app/package-manager"
+
+  ln -s /opt/passenger-ide/passenger "$pkgdir/usr/bin/passenger-ide"
+
+  install -Dm644 "$shipped/$app.desktop" "$pkgdir/usr/share/applications/$app.desktop"
+  install -Dm644 "$shipped/$app.png" "$pkgdir/usr/share/icons/hicolor/256x256/apps/$app.png"
+  install -Dm644 "$shipped/$app.svg" "$pkgdir/usr/share/icons/hicolor/scalable/apps/$app.svg"
+  install -Dm644 "$shipped/$app.xml" "$pkgdir/usr/share/mime/packages/$app.xml"
+
+  install -Dm644 "$shipped/app/LICENSE.txt" "$pkgdir/usr/share/licenses/$pkgname/LICENSE.txt"
+  install -Dm644 "$shipped/app/THIRD-PARTY-NOTICES.txt" "$pkgdir/usr/share/licenses/$pkgname/THIRD-PARTY-NOTICES.txt"
+}
