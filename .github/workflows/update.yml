@@ -1,0 +1,54 @@
+name: Update package versions
+
+on:
+  schedule:
+    - cron: '0 0 * * 0'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: update-packages
+  cancel-in-progress: false
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Configure git
+        run: |
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+
+      - name: Update package versions and checksums
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GITHUB_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          updates=$(./scripts/update-packages.py)
+          if [[ -n $updates ]]; then
+            printf '%s\n' "$updates"
+            git diff --check
+            while read -r pkg version; do
+              [[ -n $pkg && -n $version ]] || continue
+              file="$pkg/PKGBUILD"
+              bash -n "$file"
+              if git diff -U0 -- "$file" | grep -E '^[+-]' |
+                grep -Ev "^(\+\+\+|---|[-+](pkgver|pkgrel|sha256sums)=|[-+]_[A-Za-z0-9_]+=|[-+][[:space:]]+'[0-9a-f]{64}'$)" |
+                grep -q .; then
+                echo "unexpected PKGBUILD change in $file" >&2
+                git diff -- "$file" >&2
+                exit 1
+              fi
+              git add "$file"
+              git commit -m "update(${pkg}): v${version}"
+            done <<< "$updates"
+            git push origin "HEAD:${{ github.ref_name }}"
+          else
+            echo 'All packages are up to date.'
+          fi
