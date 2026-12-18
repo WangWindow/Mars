@@ -1,0 +1,28 @@
+# Maintainer: WangWindow <1598593280@qq.com>
+
+pkgname=venera-next
+pkgver=1.20.2
+pkgrel=1
+pkgdesc='Cross-platform comic reader'
+arch=('x86_64')
+url='https://github.com/CyrilPeng/Venera-Next'
+license=('GPL-3.0-only')
+depends=('gtk3' 'webkit2gtk-4.1')
+options=('!strip' '!debug')
+_build=259
+noextract=("venera-next-${pkgver}-${_build}-x86_64.pkg.tar.zst")
+source=(
+  "https://github.com/CyrilPeng/Venera-Next/releases/download/v${pkgver}/venera-next-${pkgver}-${_build}-x86_64.pkg.tar.zst"
+  "https://raw.githubusercontent.com/CyrilPeng/Venera-Next/v${pkgver}/LICENSE"
+)
+sha256sums=(
+  '28eacf45b7446b5799dbf72fa2d24fa2f112eaa8a9285dcb98246ab39fc02c8e'
+  '3972dc9744f6499f0f9b2dbf76696f2ae7ad8af9b23dde66d6af86c9dfb36986'
+)
+
+package() {
+  local pkgfile="venera-next-${pkgver}-${_build}-x86_64.pkg.tar.zst"
+
+  bsdtar -xf "$srcdir/$pkgfile" -C "$pkgdir" usr
+  install -Dm644 "$srcdir/LICENSE" "$pkgdir/usr/share/licenses/$pkgname/LICENSE"
+}
