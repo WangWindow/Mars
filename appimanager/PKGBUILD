@@ -1,0 +1,46 @@
+# Maintainer: WangWindow <1598593280@qq.com>
+
+pkgname=appimanager
+pkgver=0.1.3
+pkgrel=1
+pkgdesc='Local AppImage integration manager'
+arch=('x86_64')
+url='https://github.com/WangWindow/appimanager'
+license=('BSD-3-Clause')
+depends=('desktop-file-utils' 'glib2' 'glibc' 'gtk4' 'libadwaita')
+makedepends=('gettext' 'pkgconf' 'rust')
+options=('!debug')
+source=("https://github.com/WangWindow/appimanager/archive/refs/tags/v${pkgver}.tar.gz")
+sha256sums=('335403d8eb733a5b494b50fc95797ddd0aa4b396e0b9164f8ece66db174b3f0b')
+
+prepare() {
+  cd "$pkgname-$pkgver"
+  export CARGO_HOME="$srcdir/cargo-home"
+  cargo fetch --locked --target "$CARCH-unknown-linux-gnu"
+}
+
+build() {
+  cd "$pkgname-$pkgver"
+  export CARGO_HOME="$srcdir/cargo-home"
+  export APPIMANAGER_VERSION="$pkgver"
+  export GETTEXT_SYSTEM=1
+  cargo build --frozen --release
+}
+
+package() {
+  cd "$pkgname-$pkgver"
+
+  install -Dm755 target/release/appimanager "$pkgdir/usr/bin/appimanager"
+  install -Dm644 data/io.github.appimanager.desktop \
+    "$pkgdir/usr/share/applications/io.github.appimanager.desktop"
+  install -Dm644 data/io.github.appimanager.gschema.xml \
+    "$pkgdir/usr/share/glib-2.0/schemas/io.github.appimanager.gschema.xml"
+  install -Dm644 data/icons/hicolor/scalable/apps/io.github.appimanager.svg \
+    "$pkgdir/usr/share/icons/hicolor/scalable/apps/io.github.appimanager.svg"
+
+  msgfmt --check -o "$srcdir/appimanager.mo" po/zh_CN.po
+  install -Dm644 "$srcdir/appimanager.mo" \
+    "$pkgdir/usr/share/locale/zh_CN/LC_MESSAGES/appimanager.mo"
+
+  install -Dm644 LICENSE "$pkgdir/usr/share/licenses/$pkgname/LICENSE"
+}
