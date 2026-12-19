@@ -16,7 +16,7 @@ optdepends=(
 provides=("neovim=${pkgver}")
 conflicts=('neovim')
 options=('!strip' '!debug')
-source=("https://github.com/neovim/neovim/releases/download/v${pkgver}/nvim-linux-x86_64.tar.gz")
+source=("nvim-linux-x86_64-${pkgver}.tar.gz::https://github.com/neovim/neovim/releases/download/v${pkgver}/nvim-linux-x86_64.tar.gz")
 sha256sums=('c5729f72f4e1928b5a986237f6b9e0751471724734389c3d6110dab857a805a0')
 
 package() {
