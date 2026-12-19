@@ -14,7 +14,7 @@ optdepends=(
   'webkit2gtk-4.1: HTML preview'
 )
 options=('!strip' '!debug')
-source=("https://github.com/Zaneris/passenger/releases/download/v${pkgver}/Passenger-linux-x64.tar.gz")
+source=("Passenger-linux-x64-${pkgver}.tar.gz::https://github.com/Zaneris/passenger/releases/download/v${pkgver}/Passenger-linux-x64.tar.gz")
 sha256sums=('c020014f8e1c684332acfad1936bb2dc884d2b189ab2fb13a4e7f810041770b2')
 
 package() {
