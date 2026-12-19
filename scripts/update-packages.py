@@ -137,6 +137,10 @@ def replace_pkgver(value: str, replacement: str) -> str:
     return re.sub(r"\$\{pkgver\}|\$pkgver", replacement, value)
 
 
+def source_url(entry: str) -> str:
+    return entry.split("::", 1)[1] if "::" in entry else entry
+
+
 def asset_regex(template: str, version: str) -> tuple[re.Pattern[str], list[str]]:
     parts: list[str] = []
     variables: list[str] = []
@@ -174,7 +178,7 @@ def find_release_source(
 ) -> tuple[int, str, str, str] | None:
     matches = []
     for index, source in enumerate(sources):
-        match = RELEASE_URL_RE.match(source)
+        match = RELEASE_URL_RE.match(source_url(source))
         if match:
             owner, repo, rest = match.groups()
             matches.append((index, owner, repo, rest))
@@ -236,7 +240,8 @@ def update_package(pkgbuild: Path) -> str | None:
     new_sums: list[str] = []
 
     for source_index, source in enumerate(sources):
-        url_match = RELEASE_URL_RE.match(source)
+        url = source_url(source)
+        url_match = RELEASE_URL_RE.match(url)
         if url_match:
             source_owner, source_repo, source_rest = url_match.groups()
             if (
@@ -245,7 +250,7 @@ def update_package(pkgbuild: Path) -> str | None:
             ):
                 raise RuntimeError(f"{pkgdir}: multiple release repos are not supported")
             if "/" not in source_rest:
-                raise RuntimeError(f"{pkgdir}: invalid release asset URL: {source}")
+                raise RuntimeError(f"{pkgdir}: invalid release asset URL: {url}")
             _, asset_template = source_rest.split("/", 1)
             pattern, variable_names = asset_regex(asset_template, version)
             matched_assets = [
@@ -271,8 +276,8 @@ def update_package(pkgbuild: Path) -> str | None:
                 )
             checksum = digest.split(":", 1)[1]
         else:
-            old_url = expand_vars(source, old_vars)
-            new_url = expand_vars(source, new_vars)
+            old_url = expand_vars(url, old_vars)
+            new_url = expand_vars(url, new_vars)
             if old_url == new_url:
                 checksum = old_sums[source_index]
             else:
