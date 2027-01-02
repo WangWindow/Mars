@@ -1,7 +1,7 @@
 # Maintainer: WangWindow <1598593280@qq.com>
 
 pkgname=passenger-ide
-pkgver=0.5.10
+pkgver=0.5.14
 pkgrel=1
 pkgdesc='Open-source IDE for C# and .NET (official prebuilt binary)'
 arch=('x86_64')
@@ -15,7 +15,7 @@ optdepends=(
 )
 options=('!strip' '!debug')
 source=("Passenger-linux-x64-${pkgver}.tar.gz::https://github.com/Zaneris/passenger/releases/download/v${pkgver}/Passenger-linux-x64.tar.gz")
-sha256sums=('1660a035e5a86db9e365e33c0e27063afa6681705292611f588cec047e921818')
+sha256sums=('c61732a2d1b174af938e3be4e03533a43f13e06679d5a85bb898c29be6ef0e94')
 
 package() {
   local shipped="$srcdir/passenger" app=io.github.zaneris.passenger
