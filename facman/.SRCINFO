@@ -1,0 +1,16 @@
+pkgbase = facman
+	pkgdesc = Virtual package providers for pacman dependency resolution
+	pkgver = 1.0.0
+	pkgrel = 1
+	url = https://github.com/WangWindow/mars
+	arch = any
+	license = MIT
+	provides = dotnet-sdk
+	provides = librime-data
+	provides = libxss
+	provides = lsof
+	provides = netcat
+	provides = nodejs=26.5.0
+	provides = npm
+
+pkgname = facman

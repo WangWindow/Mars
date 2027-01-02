@@ -1,0 +1,24 @@
+pkgbase = passenger-ide
+	pkgdesc = Open-source IDE for C# and .NET (official prebuilt binary)
+	pkgver = 0.5.10
+	pkgrel = 1
+	url = https://passenger-ide.net
+	arch = x86_64
+	license = MIT
+	depends = fontconfig
+	depends = git
+	depends = icu
+	depends = libice
+	depends = libsm
+	depends = libx11
+	depends = openssl
+	depends = ttf-font
+	optdepends = dotnet-sdk: build and run .NET projects
+	optdepends = nodejs: JavaScript, TypeScript, HTML, CSS, JSON, Dockerfile and YAML support
+	optdepends = webkit2gtk-4.1: HTML preview
+	options = !strip
+	options = !debug
+	source = Passenger-linux-x64-0.5.10.tar.gz::https://github.com/Zaneris/passenger/releases/download/v0.5.10/Passenger-linux-x64.tar.gz
+	sha256sums = 1660a035e5a86db9e365e33c0e27063afa6681705292611f588cec047e921818
+
+pkgname = passenger-ide
