@@ -1,7 +1,7 @@
 # Maintainer: WangWindow <1598593280@qq.com>
 
 pkgname=venera-next
-pkgver=1.21.0
+pkgver=1.22.0
 pkgrel=1
 pkgdesc='Cross-platform comic reader'
 arch=('x86_64')
@@ -9,14 +9,14 @@ url='https://github.com/CyrilPeng/Venera-Next'
 license=('GPL-3.0-only')
 depends=('gtk3' 'webkit2gtk-4.1')
 options=('!strip' '!debug')
-_build=260
+_build=261
 noextract=("venera-next-${pkgver}-${_build}-x86_64.pkg.tar.zst")
 source=(
   "https://github.com/CyrilPeng/Venera-Next/releases/download/v${pkgver}/venera-next-${pkgver}-${_build}-x86_64.pkg.tar.zst"
   "https://raw.githubusercontent.com/CyrilPeng/Venera-Next/v${pkgver}/LICENSE"
 )
 sha256sums=(
-  '9709a74ad40e554025cc0897033d04b57b117ff94be397fa7d8fe58353d4554d'
+  'c7a255e683b9525da0961413240e32f5b08947ceeedc8d45fc572d8aa5cad126'
   '3972dc9744f6499f0f9b2dbf76696f2ae7ad8af9b23dde66d6af86c9dfb36986'
 )
 
