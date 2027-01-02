@@ -32,6 +32,7 @@ jobs:
           git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
 
       - name: Update package versions and checksums
+        if: github.event_name != 'push'
         env:
           GH_TOKEN: ${{ github.token }}
           GITHUB_TOKEN: ${{ github.token }}
@@ -75,6 +76,7 @@ jobs:
           set -euo pipefail
           git diff --check
           committed=0
+          touch "$RUNNER_TEMP/updates"
 
           while read -r pkg version; do
             [[ -n $pkg && -n $version ]] || continue
